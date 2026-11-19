@@ -1,9 +1,9 @@
-package java.br.vianna.hemominas.model.user;
+package br.vianna.hemominas.model.user;
 
-import java.br.vianna.hemominas.model.domain.SexoBiologico;
-import java.br.vianna.hemominas.model.domain.TipoSanguineo;
-import java.br.vianna.hemominas.model.Doacao;
-import java.br.vianna.hemominas.model.domain.FatorRh;
+import br.vianna.hemominas.model.Doacao;
+import br.vianna.hemominas.model.domain.FatorRh;
+import br.vianna.hemominas.model.domain.SexoBiologico;
+import br.vianna.hemominas.model.domain.TipoSanguineo;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,20 +12,39 @@ public class Doador extends Pessoa {
     private SexoBiologico sexoBiologico;
     private double peso;
     private TipoSanguineo tipoSanguineo;
-    private FatorRh fatorRh; 
+    private FatorRh fatorRh;
+    private String codigoConvite;
+    private Doador indicadoPor;
     private List<Doacao> doacoes;
 
+    // Construtor 1: Básico (compatibilidade)
     public Doador(int id, String nome, String cpf, String telefone,
                   String email, LocalDate dataNascimento,
                   SexoBiologico sexoBiologico, double peso,
                   TipoSanguineo tipoSanguineo, FatorRh fatorRh) {
-
         super(id, nome, cpf, telefone, email, dataNascimento);
-
         this.sexoBiologico = sexoBiologico;
         this.peso = peso;
         this.tipoSanguineo = tipoSanguineo;
         this.fatorRh = fatorRh;
+        this.codigoConvite = "";
+        this.indicadoPor = null;
+        this.doacoes = new ArrayList<>();
+    }
+
+    // Construtor 2: Completo (para carregamento do banco)
+    public Doador(int id, String nome, String cpf, String telefone,
+                  String email, LocalDate dataNascimento,
+                  SexoBiologico sexoBiologico, double peso,
+                  TipoSanguineo tipoSanguineo, FatorRh fatorRh,
+                  String codigoConvite, Doador indicadoPor) {
+        super(id, nome, cpf, telefone, email, dataNascimento);
+        this.sexoBiologico = sexoBiologico;
+        this.peso = peso;
+        this.tipoSanguineo = tipoSanguineo;
+        this.fatorRh = fatorRh;
+        this.codigoConvite = codigoConvite;
+        this.indicadoPor = indicadoPor;
         this.doacoes = new ArrayList<>();
     }
 
@@ -61,6 +80,22 @@ public class Doador extends Pessoa {
         this.fatorRh = fatorRh;
     }
 
+    public String getCodigoConvite() {
+        return codigoConvite;
+    }
+
+    public void setCodigoConvite(String codigoConvite) {
+        this.codigoConvite = codigoConvite;
+    }
+
+    public Doador getIndicadoPor() {
+        return indicadoPor;
+    }
+
+    public void setIndicadoPor(Doador indicadoPor) {
+        this.indicadoPor = indicadoPor;
+    }
+
     public List<Doacao> getDoacoes() {
         return doacoes;
     }
@@ -68,5 +103,4 @@ public class Doador extends Pessoa {
     public void setDoacoes(List<Doacao> doacoes) {
         this.doacoes = doacoes;
     }
-
 }

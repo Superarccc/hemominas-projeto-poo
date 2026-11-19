@@ -1,4 +1,4 @@
-package java.br.vianna.hemominas.model.user;
+package br.vianna.hemominas.model.user;
 
 import java.time.LocalDate;
 
