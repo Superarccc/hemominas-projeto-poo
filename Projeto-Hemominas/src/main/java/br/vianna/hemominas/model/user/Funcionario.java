@@ -1,7 +1,8 @@
-package java.br.vianna.hemominas.model.user;
+package br.vianna.hemominas.model.user;
+
 import java.time.LocalDate;
 
-public class Funcionario extends Pessoa{
+public class Funcionario extends Pessoa {
     private String especialidade;
 
     public Funcionario(int id, String nome, String cpf, String telefone, String email, LocalDate dataNascimento, String especialidade) {

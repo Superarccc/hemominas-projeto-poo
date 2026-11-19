@@ -1,4 +1,4 @@
-package java.br.vianna.hemominas.model;
+package br.vianna.hemominas.model;
 
 public class Unidade {
     private int id;
