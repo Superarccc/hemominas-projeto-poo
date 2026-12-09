@@ -18,25 +18,39 @@ public class AptidaoService {
     }
 
     public boolean isElegivel(Doador doador) {
+        return isElegivel(doador, LocalDate.now());
+    }
+
+    public boolean isElegivel(Doador doador, LocalDate dataReferencia) {
+        if (doador == null || dataReferencia == null) {
+            return false;
+        }
+
+        if (!doador.estaAptoParaDoar(dataReferencia)) {
+            return false;
+        }
+
         try {
             LocalDate ultimaDoacao = obterUltimaDoacaoConcluida(doador.getId());
+
             if (ultimaDoacao != null) {
                 int intervaloMinimo = getIntervaloMinimo(doador);
                 LocalDate proximaElegivel = ultimaDoacao.plusDays(intervaloMinimo);
-                
-                if (LocalDate.now().isBefore(proximaElegivel)) {
+
+                if (dataReferencia.isBefore(proximaElegivel)) {
                     return false;
                 }
             }
-            
-            int doacoesAnoAtual = getDoacoesAnoAtual(doador.getId());
+
+            int doacoesNoAno = contarDoacoesNoAno(
+                doador.getId(),
+                dataReferencia.getYear()
+            );
+
             int limiteAnual = getLimiteAnual(doador);
-            
-            if (doacoesAnoAtual >= limiteAnual) {
-                return false;
-            }
-            
-            return true;
+
+            return doacoesNoAno < limiteAnual;
+
         } catch (SQLException e) {
             System.err.println("Erro ao verificar aptidão: " + e.getMessage());
             return false;
@@ -98,6 +112,15 @@ public class AptidaoService {
             System.err.println("Erro ao contar doações do ano: " + e.getMessage());
             return 0;
         }
+    }
+    private int contarDoacoesNoAno(int doadorId, int ano) throws SQLException {
+        List<Doacao> doacoes = doacaoDAO.listarPorDoador(doadorId);
+
+        return (int) doacoes.stream()
+            .filter(d -> d.getStatus() == StatusDoacao.CONCLUIDA
+                    && d.getDataEfetiva() != null
+                    && d.getDataEfetiva().getYear() == ano)
+            .count();
     }
 
     public int getIntervaloMinimo(Doador doador) {

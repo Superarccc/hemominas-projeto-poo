@@ -5,6 +5,7 @@ import br.vianna.hemominas.model.domain.FatorRh;
 import br.vianna.hemominas.model.domain.SexoBiologico;
 import br.vianna.hemominas.model.domain.TipoSanguineo;
 import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,8 +17,8 @@ public class Doador extends Pessoa {
     private String codigoConvite;
     private Doador indicadoPor;
     private List<Doacao> doacoes;
+    private LocalDate dataCadastro = LocalDate.now();
 
-    // Construtor 1: Básico (compatibilidade)
     public Doador(int id, String nome, String cpf, String telefone,
                   String email, LocalDate dataNascimento,
                   SexoBiologico sexoBiologico, double peso,
@@ -32,7 +33,6 @@ public class Doador extends Pessoa {
         this.doacoes = new ArrayList<>();
     }
 
-    // Construtor 2: Completo (para carregamento do banco)
     public Doador(int id, String nome, String cpf, String telefone,
                   String email, LocalDate dataNascimento,
                   SexoBiologico sexoBiologico, double peso,
@@ -46,6 +46,35 @@ public class Doador extends Pessoa {
         this.codigoConvite = codigoConvite;
         this.indicadoPor = indicadoPor;
         this.doacoes = new ArrayList<>();
+    }
+    public boolean possuiIdadePermitida() {
+        return possuiIdadePermitida(LocalDate.now());
+    }
+
+    public boolean possuiIdadePermitida(LocalDate dataReferencia) {
+        if (getDataNascimento() == null || dataReferencia == null) {
+            return false;
+        }
+
+        int idade = Period.between(
+            getDataNascimento(),
+            dataReferencia
+        ).getYears();
+
+        return idade >= 16 && idade <= 69;
+    }
+
+    public boolean possuiPesoPermitido() {
+        return peso >= 50.0;
+    }
+
+    public boolean estaAptoParaDoar() {
+        return estaAptoParaDoar(LocalDate.now());
+    }
+
+    public boolean estaAptoParaDoar(LocalDate dataReferencia) {
+        return possuiIdadePermitida(dataReferencia)
+                && possuiPesoPermitido();
     }
 
     public SexoBiologico getSexoBiologico() {
@@ -102,5 +131,13 @@ public class Doador extends Pessoa {
 
     public void setDoacoes(List<Doacao> doacoes) {
         this.doacoes = doacoes;
+    }
+
+    public LocalDate getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public void setDataCadastro(LocalDate dataCadastro) {
+        this.dataCadastro = dataCadastro;
     }
 }

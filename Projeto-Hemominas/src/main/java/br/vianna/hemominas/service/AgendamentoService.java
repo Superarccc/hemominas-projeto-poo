@@ -40,6 +40,23 @@ public class AgendamentoService {
         } catch (SQLException e) {
             return ResultadoAgendamento.falha("Erro ao buscar doador: " + e.getMessage());
         }
+        if (!doador.possuiIdadePermitida(dataAgendamento)) {
+            return ResultadoAgendamento.falha(
+                "Doador fora da faixa etária permitida. A idade deve ser entre 16 e 69 anos na data agendada."
+            );
+        }
+
+        if (!doador.possuiPesoPermitido()) {
+            return ResultadoAgendamento.falha(
+                "Doador abaixo do peso mínimo permitido de 50 kg."
+            );
+        }
+
+        if (!aptidaoService.isElegivel(doador, dataAgendamento)) {
+            return ResultadoAgendamento.falha(
+                "Doador não está apto para doar na data selecionada. Verifique o intervalo mínimo entre doações e o limite anual."
+            );
+        }
 
         Unidade unidade;
         try {
