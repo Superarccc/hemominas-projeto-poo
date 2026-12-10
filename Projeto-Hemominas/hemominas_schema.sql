@@ -81,7 +81,7 @@ VALUES
 INSERT INTO doador (nome, cpf, telefone, email, data_nascimento, peso, tipo_sanguineo, fator_rh, sexo_biologico, codigo_convite, indicado_por)
 VALUES 
 ('Lucas Barbosa Silva', '77788899900', '11944444444', 'lucas.barbosa@email.com', '1998-09-20', 72.0, 'A', 'POSITIVO', 'MASCULINO', 'CONVITE2024006', 1),
-('Agustinho Carara', '00000000191', '(32) 99999-1234', 'agustinho.teste@example.com', '1985-08-15', 78.5, 'O', 'NEGATIVO', 'MASCULINO', 'CONVITE2024007', 19),
+('Agustinho Carara', '00000000191', '(32) 99999-1234', 'agustinho.teste@example.com', '1985-08-15', 78.5, 'O', 'NEGATIVO', 'MASCULINO', 'CONVITE2024007', 4),
 ('Zezin da Silva', '00000000353', '(31) 98765-4321', 'zezin.silva@example.com', '1980-03-10', 76.0, 'B', 'POSITIVO', 'MASCULINO', 'ZEZIN2026', NULL);
 
 INSERT INTO funcionario (nome, cpf, telefone, email, data_nascimento, especialidade)
@@ -107,11 +107,11 @@ VALUES
 (5, '2024-11-24', NULL, 'INAPTA_TEMPORARIA', 3, 1, 'BOLSA005-20241124'),
 (1, '2024-11-25', '2024-11-25 10:00:00', 'CONCLUIDA', 2, 2, 'BOLSA006-20241125'),
 (8, '2026-11-25', NULL, 'AGENDADA', NULL, 4, NULL),
-(19, '2025-01-15', '2025-01-15 10:30:00', 'CONCLUIDA', 1, 4, 'JF-2025-000101'),
-(19, '2025-04-20', '2025-04-20 11:00:00', 'CONCLUIDA', 2, 4, 'JF-2025-000102'),
-(19, '2025-07-25', '2025-07-25 09:45:00', 'CONCLUIDA', 3, 4, 'JF-2025-000103'),
-(19, '2025-10-30', '2025-10-30 14:15:00', 'CONCLUIDA', 4, 4, 'JF-2025-000104'),
-(19, '2026-02-10', '2026-02-10 10:00:00', 'CONCLUIDA', 1, 4, 'JF-2026-000105');
+(10, '2025-01-15', '2025-01-15 10:30:00', 'CONCLUIDA', 1, 4, 'JF-2025-000101'),
+(10, '2025-04-20', '2025-04-20 11:00:00', 'CONCLUIDA', 2, 4, 'JF-2025-000102'),
+(10, '2025-07-25', '2025-07-25 09:45:00', 'CONCLUIDA', 3, 4, 'JF-2025-000103'),
+(10, '2025-10-30', '2025-10-30 14:15:00', 'CONCLUIDA', 4, 4, 'JF-2025-000104'),
+(10, '2026-02-10', '2026-02-10 10:00:00', 'CONCLUIDA', 1, 4, 'JF-2026-000105');
 
 
 
@@ -290,12 +290,12 @@ ON DUPLICATE KEY UPDATE id=id;
 
 
 INSERT INTO credencial (login, senha_hash, tipo_perfil, doador_id, ativo)
-VALUES ('gutin', '$2a$10$oN1gMEzQ/ZhOqH.lQ2rC6uVUUGNuEDGZrH7j/5B7K/6r3ZOmN0NrC', 'DOADOR', 8, TRUE)
+VALUES ('gutin', '$2a$10$oN1gMEzQ/ZhOqH.lQ2rC6uVUUGNuEDGZrH7j/5B7K/6r3ZOmN0NrC', 'DOADOR', 11, TRUE)
 ON DUPLICATE KEY UPDATE id=id;
 
 
 INSERT INTO credencial (login, senha_hash, tipo_perfil, doador_id, ativo)
-VALUES ('zezin', '$2a$10$KP1OWiDN8H/6z7W4v8X2v.JmKqH7K8L9M0N1O2P3Q4R5S6T7U8V9', 'DOADOR', 19, TRUE)
+VALUES ('zezin', '$2a$10$KP1OWiDN8H/6z7W4v8X2v.JmKqH7K8L9M0N1O2P3Q4R5S6T7U8V9', 'DOADOR', 10, TRUE)
 ON DUPLICATE KEY UPDATE id=id;
 
 
@@ -307,7 +307,7 @@ ON DUPLICATE KEY UPDATE id=id;
 
 INSERT INTO conquista_desbloqueada (doador_id, conquista_id, data_desbloqueio)
 VALUES 
-(19, 1, '2025-01-15 10:30:00'), 
-(19, 2, '2025-04-20 11:00:00'), 
-(19, 3, '2026-02-10 10:00:00')  
+(10, 1, '2025-01-15 10:30:00'), 
+(10, 2, '2025-04-20 11:00:00'), 
+(10, 3, '2026-02-10 10:00:00')  
 ON DUPLICATE KEY UPDATE id=id;
