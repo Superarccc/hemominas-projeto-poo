@@ -947,6 +947,39 @@ public class MenuFuncionarioView extends javax.swing.JFrame {
         javax.swing.JButton btnAtualizar = new javax.swing.JButton("Atualizar");
         btnAtualizar.addActionListener(e -> carregarRegistro(modelo));
         painelBotoes.add(btnAtualizar);
+
+        javax.swing.JButton btnConcluir = new javax.swing.JButton("Concluir selecionada");
+        btnConcluir.addActionListener(e -> {
+            int linha = tabela.getSelectedRow();
+
+            if (linha == -1) {
+                javax.swing.JOptionPane.showMessageDialog(
+                    painel,
+                    "Selecione uma doação na tabela."
+                );
+                return;
+            }
+
+            int doacaoId = (int) modelo.getValueAt(linha, 0);
+
+            String identificadorBolsa = javax.swing.JOptionPane.showInputDialog(
+                painel,
+                "Informe o identificador da bolsa:"
+            );
+
+            if (identificadorBolsa == null || identificadorBolsa.trim().isEmpty()) {
+                return;
+            }
+
+            String resultado = doacaoController.concluirDoacao(
+                doacaoId,
+                identificadorBolsa
+            );
+
+            javax.swing.JOptionPane.showMessageDialog(painel, resultado);
+            carregarRegistro(modelo);
+        });
+        painelBotoes.add(btnConcluir);
         painel.add(painelBotoes, java.awt.BorderLayout.SOUTH);
 
         carregarRegistro(modelo);

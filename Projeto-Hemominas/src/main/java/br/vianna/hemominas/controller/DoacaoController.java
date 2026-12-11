@@ -6,6 +6,7 @@ import br.vianna.hemominas.model.domain.StatusDoacao;
 import br.vianna.hemominas.model.domain.TipoPerfil;
 import br.vianna.hemominas.service.DoacaoService;
 import br.vianna.hemominas.service.SessionContext;
+import br.vianna.hemominas.dao.impl.FuncionarioDAO;
 
 import java.sql.SQLException;
 import java.time.LocalDateTime;
@@ -15,6 +16,7 @@ import java.util.List;
 public class DoacaoController {
     private DoacaoService doacaoService;
     private DoacaoDAO doacaoDAO;
+    private FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
 
     public DoacaoController() {
         this.doacaoService = new DoacaoService();
@@ -62,7 +64,7 @@ public class DoacaoController {
         }
     }
 
-    public String concluirDoacao(int doacaoId) {
+    public String concluirDoacao(int doacaoId, String identificadorBolsa) {
         if (SessionContext.getInstance().getTipoPerfil() != TipoPerfil.FUNCIONARIO) {
             throw new RuntimeException("Acesso restrito a funcionários.");
         }
@@ -73,8 +75,15 @@ public class DoacaoController {
                 return "Erro: Doação não encontrada.";
             }
 
-            doacaoService.concluirDoacao(doacaoId);
+            int funcionarioId = SessionContext.getInstance().getPessoaId();
+
+            br.vianna.hemominas.model.user.Funcionario funcionario =
+                    funcionarioDAO.buscarPorId(funcionarioId);
+
+            doacaoService.concluirDoacao(doacaoId, funcionario, identificadorBolsa);
+
             return "Doação concluída com sucesso! Conquistas verificadas.";
+
         } catch (Exception e) {
             return "Erro ao concluir doação: " + e.getMessage();
         }

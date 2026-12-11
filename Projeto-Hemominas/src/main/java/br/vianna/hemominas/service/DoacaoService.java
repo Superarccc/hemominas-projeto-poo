@@ -28,7 +28,7 @@ public class DoacaoService {
         this.connectionProvider = provider;
     }
 
-    public void concluirDoacao(int doacaoId) throws SQLException {
+    public void concluirDoacao(int doacaoId, br.vianna.hemominas.model.user.Funcionario funcionario, String identificadorBolsa) throws SQLException {
         Connection conn = null;
         SQLException exceptionOriginal = null;
 
@@ -58,24 +58,20 @@ public class DoacaoService {
                     );
                 }
 
-                if (doacao.getFuncionario() == null) {
-                    throw new SQLException(
-                        "Doação com ID " + doacaoId + 
-                        " não possui responsável (funcionário) atribuído. Impossível concluir."
-                    );
+                if (funcionario == null) {
+                    throw new SQLException("Funcionário responsável não encontrado.");
                 }
 
-                if (doacao.getIdentificadorBolsa() == null || 
-                    doacao.getIdentificadorBolsa().trim().isEmpty()) {
-                    throw new SQLException(
-                        "Doação com ID " + doacaoId + 
-                        " não possui identificador único da bolsa. Impossível concluir."
-                    );
+                if (identificadorBolsa == null || identificadorBolsa.trim().isEmpty()) {
+                    throw new SQLException("Informe o identificador da bolsa.");
                 }
 
-                LocalDateTime agora = LocalDateTime.now();
-                doacaoDAO.atualizarStatusEData(doacaoId, StatusDoacao.CONCLUIDA, agora, conn);
+                doacao.setFuncionario(funcionario);
+                doacao.setIdentificadorBolsa(identificadorBolsa.trim());
+                doacao.setStatus(StatusDoacao.CONCLUIDA);
+                doacao.setDataEfetiva(LocalDateTime.now());
 
+                doacaoDAO.atualizar(doacao, conn);
                 conquistasService.processarDesbloqueios(doacao.getDoador().getId(), conn);
 
                 conn.commit();
