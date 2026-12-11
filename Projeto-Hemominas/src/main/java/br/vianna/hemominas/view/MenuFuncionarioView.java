@@ -11,6 +11,7 @@ import br.vianna.hemominas.model.domain.TipoPerfil;
 import br.vianna.hemominas.model.domain.TipoSanguineo;
 import br.vianna.hemominas.model.user.Doador;
 import br.vianna.hemominas.service.SessionContext;
+import br.vianna.hemominas.service.AptidaoService;
 
 import java.awt.CardLayout;
 import java.time.LocalDate;
@@ -1097,7 +1098,7 @@ public class MenuFuncionarioView extends javax.swing.JFrame {
         painel.add(painelFiltros, gbc);
 
 
-        String[] colunas = {"ID", "Nome", "CPF", "Tipo Sanguíneo", "Fator RH", "Telefone"};
+        String[] colunas = {"ID", "Nome", "CPF", "Tipo Sanguíneo", "Fator RH", "Telefone", "Aptidão"};
         DefaultTableModel modelo = new DefaultTableModel(colunas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -1120,7 +1121,7 @@ public class MenuFuncionarioView extends javax.swing.JFrame {
         gbc.weightx = 1.0;
         gbc.insets = new java.awt.Insets(10, 20, 20, 20);
         painel.add(scrollPane, gbc);
-
+        AptidaoService aptidaoService = new AptidaoService();
         btnBuscar.addActionListener(e -> {
             modelo.setRowCount(0);
             String tipoSelecionado = (String) cmbTipo.getSelectedItem();
@@ -1134,7 +1135,8 @@ public class MenuFuncionarioView extends javax.swing.JFrame {
                         d.getCpf(),
                         d.getTipoSanguineo(),
                         d.getFatorRh(),
-                        d.getTelefone()
+                        d.getTelefone(),
+                        aptidaoService.isElegivel(d) ? "Apto" : "Inapto"
                     });
                 }
             }

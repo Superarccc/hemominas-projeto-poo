@@ -42,6 +42,9 @@ public class BuscaDoadorService {
                 if (!doador.getFatorRh().equals(fatorRh)) {
                     continue;
                 }
+                if (!aptidaoService.isElegivel(doador, dataConsulta)) {
+                    continue;
+                }
 
                 doadoresdAptos.add(doador);
             }
@@ -64,6 +67,9 @@ public class BuscaDoadorService {
             List<Doador> todosDoadores = doadorDAO.listar();
 
             for (Doador doador : todosDoadores) {
+                if (!aptidaoService.isElegivel(doador, dataConsulta)) {
+                    continue;
+                }
                 if (!ehCompativel(doador.getTipoSanguineo(), doador.getFatorRh(),
                                  tipoSanguineoReceptor, fatorRhReceptor)) {
                     continue;
