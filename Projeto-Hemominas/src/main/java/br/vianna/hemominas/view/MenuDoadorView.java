@@ -5,6 +5,7 @@ import br.vianna.hemominas.controller.DoadorController;
 import br.vianna.hemominas.controller.DoacaoController;
 import br.vianna.hemominas.controller.ConquistasController;
 import br.vianna.hemominas.model.Doacao;
+import br.vianna.hemominas.model.domain.StatusDoacao;
 import br.vianna.hemominas.model.domain.TipoPerfil;
 import br.vianna.hemominas.model.user.Doador;
 import br.vianna.hemominas.service.SessionContext;
@@ -15,9 +16,7 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * @author 
- */
+
 public class MenuDoadorView extends javax.swing.JFrame {
 
     private CardLayout cardLayout;
@@ -1223,7 +1222,7 @@ public class MenuDoadorView extends javax.swing.JFrame {
                         };
                         model.addRow(linha);
                     }
-                    
+                    atualizarEstatisticas((javax.swing.JPanel) tabelaIndicacoes.getParent().getParent(), indicados);
                     tabelaIndicacoes.revalidate();
                     tabelaIndicacoes.repaint();
                     cardPanel.revalidate();
@@ -1254,30 +1253,48 @@ public class MenuDoadorView extends javax.swing.JFrame {
     }
 
     private void atualizarEstatisticas(javax.swing.JPanel painel, java.util.List<Doador> indicados) {
-        int totalConversoes = 0;
-        
-        for (Doador d : indicados) {
-            try {
-                List<Doacao> doacoes = doacaoController.listarPorDoador(d.getId());
-                for (Doacao doacao : doacoes) {
-                    if ("CONCLUIDA".equals(doacao.getStatus().toString())) {
-                        totalConversoes++;
-                        break; 
-                    }
+    int totalConversoes = 0;
+
+    for (Doador d : indicados) {
+        try {
+            List<Doacao> doacoes = doacaoController.listarPorDoador(d.getId());
+
+            for (Doacao doacao : doacoes) {
+                if (doacao.getStatus() == StatusDoacao.CONCLUIDA) {
+                    totalConversoes++;
+                    break;
                 }
-            } catch (Exception e) {
-        
             }
+        } catch (Exception e) {
+            System.err.println("Erro ao atualizar estatísticas: " + e.getMessage());
         }
-        
-        for (java.awt.Component comp : painel.getComponents()) {
+    }
+
+    atualizarLabelsIndicacao(painel, indicados.size(), totalConversoes);
+}
+
+    private void atualizarLabelsIndicacao(
+            java.awt.Container container,
+            int totalIndicados,
+            int totalConversoes) {
+
+        for (java.awt.Component comp : container.getComponents()) {
             if (comp instanceof javax.swing.JLabel) {
                 javax.swing.JLabel label = (javax.swing.JLabel) comp;
+
                 if ("lblTotalIndicados".equals(label.getName())) {
-                    label.setText(String.valueOf(indicados.size()));
+                    label.setText(String.valueOf(totalIndicados));
                 } else if ("lblConversoes".equals(label.getName())) {
                     label.setText(String.valueOf(totalConversoes));
                 }
+            }
+
+            if (comp instanceof java.awt.Container) {
+                atualizarLabelsIndicacao(
+                    (java.awt.Container) comp,
+                    totalIndicados,
+                    totalConversoes
+                );
             }
         }
     }
