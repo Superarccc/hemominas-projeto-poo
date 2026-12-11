@@ -88,6 +88,18 @@ public class DoacaoController {
             return "Erro ao concluir doação: " + e.getMessage();
         }
     }
+    public String cancelarDoacao(int doacaoId) {
+        if (SessionContext.getInstance().getTipoPerfil() != TipoPerfil.FUNCIONARIO) {
+            throw new RuntimeException("Acesso restrito a funcionários.");
+        }
+
+        try {
+            doacaoService.cancelarDoacao(doacaoId);
+            return "Doação cancelada com sucesso!";
+        } catch (Exception e) {
+            return "Erro ao cancelar doação: " + e.getMessage();
+        }
+    }
 
     public List<Doacao> listarHistorico() {
         try {

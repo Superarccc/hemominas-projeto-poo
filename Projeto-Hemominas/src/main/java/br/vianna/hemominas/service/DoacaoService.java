@@ -128,4 +128,22 @@ public class DoacaoService {
             }
         }
     }
+    public void cancelarDoacao(int doacaoId) throws SQLException {
+        Doacao doacao = doacaoDAO.buscarPorId(doacaoId);
+
+        if (doacao == null) {
+            throw new SQLException("Doação não encontrada.");
+        }
+
+        StatusDoacao status = doacao.getStatus();
+
+        if (status != StatusDoacao.AGENDADA
+                && status != StatusDoacao.TRIADA_APTA) {
+            throw new SQLException(
+                "Somente doações AGENDADAS ou TRIADAS_APTAS podem ser canceladas."
+            );
+        }
+
+        doacaoDAO.cancelar(doacaoId);
+    }
 }

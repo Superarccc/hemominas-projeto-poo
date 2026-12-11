@@ -851,6 +851,39 @@ public class MenuFuncionarioView extends javax.swing.JFrame {
         javax.swing.JButton btnAtualizar = new javax.swing.JButton("Atualizar");
         btnAtualizar.addActionListener(e -> carregarAgendamentos(modelo));
         painelBotoes.add(btnAtualizar);
+
+        javax.swing.JButton btnCancelar = new javax.swing.JButton("Cancelar selecionada");
+        btnCancelar.addActionListener(e -> {
+            int linha = tabela.getSelectedRow();
+
+            if (linha == -1) {
+                javax.swing.JOptionPane.showMessageDialog(
+                    painel,
+                    "Selecione uma doação para cancelar."
+                );
+                return;
+            }
+
+            int doacaoId = (int) modelo.getValueAt(linha, 0);
+
+            int confirmacao = javax.swing.JOptionPane.showConfirmDialog(
+                painel,
+                "Tem certeza de que deseja cancelar esta doação?",
+                "Confirmar cancelamento",
+                javax.swing.JOptionPane.YES_NO_OPTION
+            );
+
+            if (confirmacao != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            String resultado = doacaoController.cancelarDoacao(doacaoId);
+
+            javax.swing.JOptionPane.showMessageDialog(painel, resultado);
+
+            carregarAgendamentos(modelo);
+        });
+        painelBotoes.add(btnCancelar);
         painel.add(painelBotoes, java.awt.BorderLayout.SOUTH);
 
         carregarAgendamentos(modelo);
